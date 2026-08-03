@@ -25,12 +25,12 @@
         //Métodos GETs e SETs
         public function __get(string $dados):mixed
         {
-            return $dados;
+            return $this->$dados;
         }//fim do get
 
         public function __set(string $variavel, string $novoDado):void
         {
-            $this->variavel = $novoDado;
+            $this->$variavel = $novoDado;
         }//fim set, SERVE PRA ATUALIZAR 
 
 

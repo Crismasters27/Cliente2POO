@@ -1,13 +1,13 @@
 <?php
     namespace Projeto\ti23t\Control;//Conectar os Arquivos
     require_once('../Model/Cliente.php');//Acessar o conteúdo do arquivo
-    use Projeto\ti23t\Model\Cliente;//Acessar e inidicar a classe e seus métodos
+    use Projeto\ti23t\Model\Cliente;//Acessar e indicar a classe e seus métodos
  
- 
+
     class Control{
         private Cliente $cliente;
  
-        public function __contruct(Cliente $cliente)
+        public function __construct(Cliente $cliente)
         {
             $this->cliente = $cliente;//Cadastrar Cliente
         }//Fim do Construtor
@@ -22,58 +22,42 @@
  
         }//Fim do método
  
-        public function atualizarNome(int $codigo, string $nome):string
+        public function atualizarNome(string $nome):string
         {
-            if($this->cliente->codigo == $codigo){
-                $this->cliente->nome = $nome;
-                return "Nome atualizado com sucesso!";
-            }else{
-                return "Nome não atualizado!";
-            }
-        }//Fim do atualizarNome
+            $this->cliente->nome = $nome;
+            return "$nome, atualizado com sucesso!";
+        }
+   
+        public function atualizarEndereco(string $endereco):string
+        {
+            $this->cliente->endereco = $endereco;
+            return "$endereco, atualizado com sucesso!";
+        }
+
  
-        public function atualizarEndereco(int $codigo, string $endereco):string
+        public function atualizarTelefone(string $telefone):string
         {
-            if($this->cliente->codigo == $codigo){
-                $this->cliente->endereco = $endereco;
-                return "Endereço atualizado com sucesso!";
-            }else{
-                return "Endereço não atualizado!";
-            }
-        }//Fim do atualizarEndereco
+            $this->cliente->telefone = $telefone;
+            return "Telefone atualizado com sucesso!";
+        }
+
  
-        public function atualizarTelefone(int $codigo, string $telefone):string
+        public function atualizarData(string $data):string
         {
-            if($this->cliente->codigo == $codigo){
-                $this->cliente->telefone = $telefone;
-                return "Telefone atualizado com sucesso!";
-            }else{
-                return "Telefone não atualizado!";
-            }
-        }//Fim do atualizarTelefone
- 
-        public function atualizarData(int $codigo, string $data):string
-        {
-            if($this->cliente->codigo == $codigo){
                 $this->cliente->dataDeNascimento = $data;
                 return "Data de Nascimento atualizado com sucesso!";
-            }else{
-                return "Data de Nascimento não atualizado!";
-            }
+           
         }//Fim do atualizarData
  
-        public function excluir(int $codigo):string
+        public function excluir():int
         {
-            if($this->cliente->codigo == $codigo){
-                $this->cliente->codigo = 0;
-                $this->cliente->nome = "";
-                $this->cliente->telefone = "";
-                $this->cliente->endereco = "";
+                $cod = $this->cliente;
+                $this->cliente->codigo           = 0;
+                $this->cliente->nome             = "";
+                $this->cliente->telefone         = "";
+                $this->cliente->endereco         = "";
                 $this->cliente->dataDeNascimento = "";
-                return "Cliente $codigo exluído com sucesso!";
-            }else{
-                return "Cliente $codigo não encontrado!";
-            }
+                return 1;
         }//Fim do excluir
  
  
